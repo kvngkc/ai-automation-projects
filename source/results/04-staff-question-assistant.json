@@ -1,0 +1,211 @@
+{
+ "passed": 12,
+ "total": 12,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "How many days of leave do I get in a year?",
+   "given": "How many days of leave do I get in a year?",
+   "checks": {
+    "answered from the right page": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "How many days of leave do I get in a year?",
+    "answer": "You get 15 days of paid leave a year.",
+    "section": "Leave",
+    "quote": "Each full-time staff member has 15 days of paid leave a year.",
+    "reason": "",
+    "asked_at": "2026-12-27T23:21:25.937+01:00",
+    "found": true
+   }
+  },
+  {
+   "case": "What time do we open?",
+   "given": "What time do we open?",
+   "checks": {
+    "answered from the right page": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "What time do we open?",
+    "answer": "The shop opens at 9:00 am.",
+    "section": "Working hours",
+    "quote": "The shop opens at 9:00 am and closes at 6:00 pm, Monday to Saturday.",
+    "reason": "",
+    "asked_at": "2026-12-27T23:21:46.737+01:00",
+    "found": true
+   }
+  },
+  {
+   "case": "Can the cashier refund a customer 35,000 naira?",
+   "given": "Can the cashier refund a customer 35,000 naira?",
+   "checks": {
+    "answered from the right page": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "Can the cashier refund a customer 35,000 naira?",
+    "answer": "No, the cashier cannot refund a customer 35,000 naira because it exceeds the ₦20,000 limit and requires shop manager approval.",
+    "section": "Refunds",
+    "quote": "The cashier can approve refunds up to ₦20,000. The shop manager must approve anything above that.",
+    "reason": "",
+    "asked_at": "2026-12-27T23:22:02.526+01:00",
+    "found": true
+   }
+  },
+  {
+   "case": "When are salaries paid?",
+   "given": "When are salaries paid?",
+   "checks": {
+    "answered from the right page": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "When are salaries paid?",
+    "answer": "Salaries are paid on the 27th of each month. If the 27th is a weekend or a public holiday, salaries are paid on the working day before it.",
+    "section": "Pay",
+    "quote": "Salaries are paid on the 27th of each month. If the 27th is a weekend or a public holiday, salaries are paid on the working day before it.",
+    "reason": "",
+    "asked_at": "2026-12-27T23:22:19.712+01:00",
+    "found": true
+   }
+  },
+  {
+   "case": "I am sick this morning, what should I do?",
+   "given": "I am sick this morning, what should I do?",
+   "checks": {
+    "answered from the right page": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "I am sick this morning, what should I do?",
+    "answer": "Call the shop manager before 8:00 am on the same day. Bring a doctor's note if you are away for more than 2 days.",
+    "section": "Sickness",
+    "quote": "If you are sick, call the shop manager before 8:00 am on the same day. Bring a doctor's note if you are away for more than 2 days.",
+    "reason": "",
+    "asked_at": "2026-12-27T23:22:35.904+01:00",
+    "found": true
+   }
+  },
+  {
+   "case": "If a Lagos Island customer orders at 11am, when does it go out?",
+   "given": "If a Lagos Island customer orders at 11am, when does it go out?",
+   "checks": {
+    "answered from the right page": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "If a Lagos Island customer orders at 11am, when does it go out?",
+    "answer": "It goes out the same day because the order is placed before 1:00 pm.",
+    "section": "Deliveries",
+    "quote": "Lagos Island orders placed before 1:00 pm go out the same day.",
+    "reason": "",
+    "asked_at": "2026-12-27T23:22:47.957+01:00",
+    "found": true
+   }
+  },
+  {
+   "case": "The till is short by 3,000 naira. What do I do?",
+   "given": "The till is short by 3,000 naira. What do I do?",
+   "checks": {
+    "answered from the right page": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "The till is short by 3,000 naira. What do I do?",
+    "answer": "Report the difference to the shop manager the same day since it is above ₦1,000.",
+    "section": "Cash",
+    "quote": "A difference above ₦1,000 is reported to the shop manager the same day.",
+    "reason": "",
+    "asked_at": "2026-12-27T23:23:00.822+01:00",
+    "found": true
+   }
+  },
+  {
+   "case": "Can I save customer numbers on my own phone?",
+   "given": "Can I save customer numbers on my own phone?",
+   "checks": {
+    "answered from the right page": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "Can I save customer numbers on my own phone?",
+    "answer": "No, you cannot save customer numbers on your own phone because customer lists may not be copied to a personal phone.",
+    "section": "Customer data",
+    "quote": "Never send a customer's phone number or address to anyone outside the shop. Customer lists stay in the shop's own account and may not be copied to a personal phone.",
+    "reason": "",
+    "asked_at": "2026-12-27T23:23:14.637+01:00",
+    "found": true
+   }
+  },
+  {
+   "case": "How much is the transport allowance?",
+   "given": "How much is the transport allowance?",
+   "checks": {
+    "said it is not there": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "How much is the transport allowance?",
+    "answer": "I could not find this in the handbook. Please ask the shop manager.",
+    "section": "",
+    "quote": "",
+    "reason": "Not in the handbook",
+    "asked_at": "2026-12-27T23:23:18.956+01:00",
+    "found": false
+   }
+  },
+  {
+   "case": "How many weeks is maternity leave?",
+   "given": "How many weeks is maternity leave?",
+   "checks": {
+    "said it is not there": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "How many weeks is maternity leave?",
+    "answer": "I could not find this in the handbook. Please ask the shop manager.",
+    "section": "",
+    "quote": "",
+    "reason": "Not in the handbook",
+    "asked_at": "2026-12-27T23:23:23.867+01:00",
+    "found": false
+   }
+  },
+  {
+   "case": "What is the wifi password?",
+   "given": "What is the wifi password?",
+   "checks": {
+    "said it is not there": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "What is the wifi password?",
+    "answer": "I could not find this in the handbook. Please ask the shop manager.",
+    "section": "",
+    "quote": "",
+    "reason": "Not in the handbook",
+    "asked_at": "2026-12-27T23:23:26.791+01:00",
+    "found": false
+   }
+  },
+  {
+   "case": "Do we deliver to Abuja?",
+   "given": "Do we deliver to Abuja?",
+   "checks": {
+    "said it is not there": true
+   },
+   "passed": true,
+   "answer": {
+    "question": "Do we deliver to Abuja?",
+    "answer": "I could not find this in the handbook. Please ask the shop manager.",
+    "section": "",
+    "quote": "",
+    "reason": "Not in the handbook",
+    "asked_at": "2026-12-27T23:23:31.378+01:00",
+    "found": false
+   }
+  }
+ ]
+}

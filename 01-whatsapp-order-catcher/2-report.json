@@ -1,0 +1,127 @@
+{
+ "name": "2. Morning report",
+ "nodes": [
+  {
+   "id": "3b890f84-c6fd-52c9-8314-b5d6700d26b6",
+   "name": "Every day at 7:00",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 7 * * *"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "46168e97-53d8-53fc-8efd-bf8435e8d4d4",
+   "name": "Get the open orders",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "wa_orders"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "open",
+       "condition": "isTrue"
+      }
+     ]
+    },
+    "returnAll": true
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "id": "554d0602-63f8-5f26-b88a-fbfa8197110c",
+   "name": "Write the report",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const rows = $input.all().map(i => i.json).filter(r => r.chat && r.open && r.status === 'waiting' && r.kind !== 'chat');\nconst esc = s => String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\nconst groups = [\n  ['paid_claim', 'Check your bank', r => `Good morning ${first(r)}, thank you. I'm confirming your payment now and I'll message you once I see it.`],\n  ['problem', 'Fix these first', r => `Good morning ${first(r)}, I've seen your message and I'm sorry about this. I'm checking it now and I'll get back to you today.`],\n  ['order', 'Ready to buy', r => `Good morning ${first(r)}, thank you for your order${r.items ? ' (' + r.items + ')' : ''}. ${r.deliver_to ? 'Is ' + r.deliver_to + ' still the right place to send it?' : 'Where should we send it?'}`],\n  ['question', 'Waiting for an answer', r => `Good morning ${first(r)}, thanks for asking${r.items ? ' about ' + r.items.replace(/\\b1 x /g, '') : ''}. `],\n];\nconst first = r => /^[+\\d]/.test(r.chat) ? '' : r.chat.split(' ')[0];\nconst out = groups.map(([k, title, draft]) => ({ title, rows: rows.filter(r => r.kind === k)\n  .sort((a, b) => a.last_at < b.last_at ? -1 : 1)\n  .map(r => ({ chat: r.chat, items: r.items, deliver_to: r.deliver_to, next_step: r.next_step, check: r.check, last_text: r.last_text, last_at: r.last_at,\n    draft: draft(r).replace(/ ,/g, ',') })) })).filter(g => g.rows.length);\nconst n = rows.length;\nconst subject = n ? `${n} ${n > 1 ? 'people are' : 'person is'} waiting for you` : 'Nobody is waiting for you';\nconst html = `<h1>${subject}</h1>` + out.map(g => `<h2>${g.title}</h2>` + g.rows.map(r =>\n  `<p><b>${esc(r.chat)}</b> ${esc(r.items)}${r.deliver_to ? ', to ' + esc(r.deliver_to) : ''}<br>\"${esc(r.last_text)}\"${r.check ? '<br><b>' + esc(r.check) + '</b>' : ''}<br>Reply you can send: ${esc(r.draft)}</p>`).join('')).join('');\nreturn [{ json: { subject, html, groups: out } }];\n"
+   }
+  },
+  {
+   "id": "7bce701a-3e59-57e4-b017-efd497654bad",
+   "name": "Email it to me",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "sendTo": "PUT-YOUR-EMAIL-HERE",
+    "subject": "={{ $json.subject }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "disabled": true
+  }
+ ],
+ "connections": {
+  "Every day at 7:00": {
+   "main": [
+    [
+     {
+      "node": "Get the open orders",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get the open orders": {
+   "main": [
+    [
+     {
+      "node": "Write the report",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Write the report": {
+   "main": [
+    [
+     {
+      "node": "Email it to me",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Africa/Lagos"
+ },
+ "active": false
+}

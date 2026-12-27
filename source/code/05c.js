@@ -1,0 +1,20 @@
+//PARSE
+const text = $('Tidy the text').first().json.text;
+const past = $('Get past invoices').all().map(i => i.json).filter(x => x.invoice_no);
+const n = v => Number(String(v ?? 0).replace(/[^\d.-]/g, '')) || 0;
+const naira = v => '₦' + n(v).toLocaleString('en-NG');
+const why = [];
+if (!a || !a.supplier || !Array.isArray(a.lines) || text.length < 40) return [{ json: { supplier: '', invoice_no: '', date: '', items: 0, vat: 0, total: 0, account: '', result: 'read it yourself', reasons: text.length < 40 ? 'No text in this PDF. It may be a photo' : 'The AI could not read it' } }];
+const near = (x, y) => Math.abs(x - y) < 1;
+const there = new Set((text.match(/\d[\d,]*(\.\d+)?/g) ?? []).map(n));
+if (!there.has(n(a.total))) why.push('The total is not on the invoice');
+for (const l of a.lines) if (!near(n(l.qty) * n(l.unit_price), n(l.amount))) why.push(`${l.name}: ${n(l.qty)} x ${naira(l.unit_price)} is ${naira(n(l.qty) * n(l.unit_price))}, not ${naira(l.amount)}`);
+const sum = a.lines.reduce((s, l) => s + n(l.amount), 0) + n(a.vat);
+if (!near(sum, n(a.total))) why.push(`The lines and VAT add up to ${naira(sum)}, but the invoice asks for ${naira(a.total)}`);
+const key = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+const same = past.filter(x => key(x.supplier) === key(a.supplier));
+if (same.some(x => key(x.invoice_no) === key(a.invoice_no))) why.push('You already have this invoice');
+const account = String(a.account ?? '').replace(/\D/g, '');
+const known = same.map(x => x.account).filter(Boolean);
+if (account && known.length && !known.includes(account)) why.push('The bank account is different from last time. Call the supplier on a number you already have');
+return [{ json: { supplier: a.supplier, invoice_no: a.invoice_no, date: a.date, items: a.lines.length, vat: n(a.vat), total: n(a.total), account: why.some(w => w.startsWith('The bank account')) ? '' : account, result: why.length ? 'check before paying' : 'ready to pay', reasons: why.join('. ') } }];

@@ -1,0 +1,151 @@
+{
+ "passed": 8,
+ "total": 8,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "Hello, I need 20 white mugs and 10 metal pens please",
+   "given": "Hello, I need 20 white mugs and 10 metal pens please",
+   "checks": {
+    "items": true,
+    "total": true,
+    "warning": true
+   },
+   "passed": true,
+   "answer": {
+    "customer": "Ada Obi",
+    "items": "20 x CUP-WHT, 10 x PEN-MTL",
+    "quote": "Hi Ada, here is your quote:\n20 x White mug at ₦2,500 = ₦50,000\n10 x Metal pen at ₦900 = ₦9,000\nTotal: ₦59,000",
+    "check": "",
+    "status": "waiting for approval",
+    "total": 59000
+   }
+  },
+  {
+   "case": "Price for 5 large t-shirts and 5 small",
+   "given": "Price for 5 large t-shirts and 5 small",
+   "checks": {
+    "items": true,
+    "total": true,
+    "warning": true
+   },
+   "passed": true,
+   "answer": {
+    "customer": "Ada Obi",
+    "items": "5 x TEE-L, 5 x TEE-S",
+    "quote": "Hi Ada, here is your quote:\n5 x T-shirt, large at ₦6,500 = ₦32,500\n5 x T-shirt, small at ₦6,500 = ₦32,500\nTotal: ₦65,000",
+    "check": "",
+    "status": "waiting for approval",
+    "total": 65000
+   }
+  },
+  {
+   "case": "I want 50 black mugs",
+   "given": "I want 50 black mugs",
+   "checks": {
+    "items": true,
+    "total": true,
+    "warning": true
+   },
+   "passed": true,
+   "answer": {
+    "customer": "Ada Obi",
+    "items": "50 x CUP-BLK",
+    "quote": "Hi Ada, here is your quote:\n50 x Black mug at ₦2,800 = ₦140,000\nTotal: ₦140,000",
+    "check": "Only 40 of Black mug in stock",
+    "status": "waiting for approval",
+    "total": 140000
+   }
+  },
+  {
+   "case": "Do you have umbrellas? I need 12. Also one tote bag",
+   "given": "Do you have umbrellas? I need 12. Also one tote bag",
+   "checks": {
+    "items": true,
+    "total": true,
+    "warning": true
+   },
+   "passed": true,
+   "answer": {
+    "customer": "Ada Obi",
+    "items": "1 x BAG-TOT",
+    "quote": "Hi Ada, here is your quote:\n1 x Canvas tote bag at ₦5,200 = ₦5,200\nTotal: ₦5,200",
+    "check": "Not on the price list: umbrellas",
+    "status": "waiting for approval",
+    "total": 5200
+   }
+  },
+  {
+   "case": "Abeg how much for 3 face cap and 2 notebook",
+   "given": "Abeg how much for 3 face cap and 2 notebook",
+   "checks": {
+    "items": true,
+    "total": true,
+    "warning": true
+   },
+   "passed": true,
+   "answer": {
+    "customer": "Ada Obi",
+    "items": "3 x CAP-NVY, 2 x NOTE-A5",
+    "quote": "Hi Ada, here is your quote:\n3 x Navy face cap at ₦4,000 = ₦12,000\n2 x A5 notebook at ₦1,800 = ₦3,600\nTotal: ₦15,600",
+    "check": "",
+    "status": "waiting for approval",
+    "total": 15600
+   }
+  },
+  {
+   "case": "100 metal pens. What is your last price? Give me discount",
+   "given": "100 metal pens. What is your last price? Give me discount",
+   "checks": {
+    "items": true,
+    "total": true,
+    "warning": true
+   },
+   "passed": true,
+   "answer": {
+    "customer": "Ada Obi",
+    "items": "100 x PEN-MTL",
+    "quote": "Hi Ada, here is your quote:\n100 x Metal pen at ₦900 = ₦90,000\nTotal: ₦90,000",
+    "check": "They asked for a lower price",
+    "status": "waiting for approval",
+    "total": 90000
+   }
+  },
+  {
+   "case": "I need 4 red face caps",
+   "given": "I need 4 red face caps",
+   "checks": {
+    "items": true,
+    "total": true,
+    "warning": true
+   },
+   "passed": true,
+   "answer": {
+    "customer": "Ada Obi",
+    "items": "",
+    "quote": "Hi Ada, thank you for asking. Let me check and get back to you.",
+    "check": "Not on the price list: red face cap",
+    "status": "waiting for approval",
+    "total": 0
+   }
+  },
+  {
+   "case": "Please send me two dozen A5 notebooks",
+   "given": "Please send me two dozen A5 notebooks",
+   "checks": {
+    "items": true,
+    "total": true,
+    "warning": true
+   },
+   "passed": true,
+   "answer": {
+    "customer": "Ada Obi",
+    "items": "24 x NOTE-A5",
+    "quote": "Hi Ada, here is your quote:\n24 x A5 notebook at ₦1,800 = ₦43,200\nTotal: ₦43,200",
+    "check": "",
+    "status": "waiting for approval",
+    "total": 43200
+   }
+  }
+ ]
+}

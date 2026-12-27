@@ -1,0 +1,250 @@
+{
+ "name": "10. Stock watcher",
+ "nodes": [
+  {
+   "id": "0c3438d8-ec41-5f68-98a2-9a2dcd19e49b",
+   "name": "Press this once",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    260
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "5e255092-8270-5d51-a4b2-81f539d80f15",
+   "name": "Make the table",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    260
+   ],
+   "parameters": {
+    "resource": "table",
+    "operation": "create",
+    "tableName": "stock_report",
+    "columns": {
+     "column": [
+      {
+       "name": "sku",
+       "type": "string"
+      },
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "action",
+       "type": "string"
+      },
+      {
+       "name": "why",
+       "type": "string"
+      },
+      {
+       "name": "stock",
+       "type": "number"
+      },
+      {
+       "name": "sold",
+       "type": "number"
+      },
+      {
+       "name": "days_left",
+       "type": "number"
+      },
+      {
+       "name": "order_qty",
+       "type": "number"
+      }
+     ]
+    },
+    "options": {
+     "createIfNotExists": true
+    }
+   }
+  },
+  {
+   "id": "50abb2be-91e3-5b3f-94c5-2f38f20b18dc",
+   "name": "Stock and sales arrive",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "10-stock-watcher",
+    "authentication": "headerAuth",
+    "responseMode": "lastNode",
+    "responseData": "allEntries",
+    "options": {}
+   },
+   "webhookId": "10-stock-watcher"
+  },
+  {
+   "id": "5af92154-cb1b-531c-8eff-5c1b0b579b7f",
+   "name": "Work out what to order",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// No AI here. This job is sums, and sums should give the same answer every time\nconst { products = [], sales = [], days = 14 } = $('Stock and sales arrive').first().json.body ?? {};\nconst COVER = 14;                                       // how many days of stock to buy\nconst num = v => Number(v);\nconst rows = products.map(p => {\n  const sold = sales.filter(s => s.sku === p.sku).reduce((t, s) => t + (num(s.qty) || 0), 0);\n  const perDay = sold / days, stock = num(p.stock), wait = num(p.lead_days) || 0;\n  const left = perDay > 0 ? stock / perDay : Infinity;\n  let action = 'fine', why = '';\n  if (!Number.isFinite(stock) || stock < 0) { action = 'count it'; why = 'The stock number cannot be right'; }\n  else if (perDay === 0) { action = stock > 0 ? 'not selling' : 'fine'; why = stock > 0 ? `None sold in ${days} days` : ''; }\n  else if (left <= wait) { action = 'order now'; why = stock === 0 ? 'Finished' : `${Math.floor(left)} days left, and delivery takes ${wait}`; }\n  else if (left <= wait + 5) { action = 'order this week'; why = `${Math.floor(left)} days left, and delivery takes ${wait}`; }\n  const order = action.startsWith('order') ? Math.max(0, Math.ceil(perDay * (wait + COVER) - stock)) : 0;\n  return { sku: p.sku, name: p.name, stock: Number.isFinite(stock) ? stock : 0, sold, days_left: Number.isFinite(left) && stock >= 0 ? Math.floor(left) : -1, action, order_qty: order, why };\n});\nconst unknown = [...new Set(sales.map(s => s.sku))].filter(k => !products.some(p => p.sku === k));\nunknown.forEach(k => rows.push({ sku: k, name: '', stock: 0, sold: sales.filter(s => s.sku === k).reduce((t, s) => t + num(s.qty), 0), days_left: -1, action: 'check the name', order_qty: 0, why: 'Sold, but not on the product list' }));\nconst rank = ['order now', 'count it', 'check the name', 'order this week', 'not selling', 'fine'];\nreturn rows.sort((x, y) => rank.indexOf(x.action) - rank.indexOf(y.action) || x.days_left - y.days_left).map(json => ({ json }));\n"
+   }
+  },
+  {
+   "id": "f1cf99ec-9b1d-59be-986a-01c26cdfb9aa",
+   "name": "Save the report",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "stock_report"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "sku": "={{ $json.sku }}",
+      "name": "={{ $json.name }}",
+      "action": "={{ $json.action }}",
+      "why": "={{ $json.why }}",
+      "stock": "={{ $json.stock }}",
+      "sold": "={{ $json.sold }}",
+      "days_left": "={{ $json.days_left }}",
+      "order_qty": "={{ $json.order_qty }}"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "sku",
+       "displayName": "sku",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "name",
+       "displayName": "name",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "why",
+       "displayName": "why",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "stock",
+       "displayName": "stock",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "sold",
+       "displayName": "sold",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "days_left",
+       "displayName": "days_left",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "order_qty",
+       "displayName": "order_qty",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   }
+  }
+ ],
+ "connections": {
+  "Press this once": {
+   "main": [
+    [
+     {
+      "node": "Make the table",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Stock and sales arrive": {
+   "main": [
+    [
+     {
+      "node": "Work out what to order",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Work out what to order": {
+   "main": [
+    [
+     {
+      "node": "Save the report",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Africa/Lagos"
+ },
+ "active": false
+}

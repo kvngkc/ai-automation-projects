@@ -1,0 +1,246 @@
+{
+ "passed": 8,
+ "total": 9,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "Meeting 1",
+   "given": "Sales were slow last week. Ada will call the three schools by Friday. Musa will fix the printer tomorrow. We talked about opening on Sundays but nobody was sure.",
+   "checks": {
+    "right number of tasks": true,
+    "school: Ada, 2027-01-08": true,
+    "printer: Musa, 2027-01-07": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "meeting": "Meeting 1",
+     "task": "call the three schools",
+     "owner": "Ada",
+     "due": "2027-01-08",
+     "quote": "Ada will call the three schools by Friday.",
+     "check": "",
+     "status": "open"
+    },
+    {
+     "meeting": "Meeting 1",
+     "task": "fix the printer",
+     "owner": "Musa",
+     "due": "2027-01-07",
+     "quote": "Musa will fix the printer tomorrow.",
+     "check": "",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "case": "Meeting 2",
+   "given": "Kemi has already paid the rent. Femi will send the new price list to all customers by 15 January. Someone needs to order more bags.",
+   "checks": {
+    "right number of tasks": true,
+    "price: Femi, 2027-01-15": true,
+    "bag: nobody, no date": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "meeting": "Meeting 2",
+     "task": "Send new price list to all customers",
+     "owner": "Femi",
+     "due": "2027-01-15",
+     "quote": "Femi will send the new price list to all customers by 15 January.",
+     "check": "",
+     "status": "open"
+    },
+    {
+     "meeting": "Meeting 2",
+     "task": "Order more bags",
+     "owner": "",
+     "due": "",
+     "quote": "Someone needs to order more bags.",
+     "check": "Nobody was named. No date was given",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "case": "Meeting 3",
+   "given": "The team said the new shelves look good. Everyone liked the music idea. No decisions today.",
+   "checks": {
+    "right number of tasks": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "meeting": "Meeting 3",
+     "task": "No tasks were agreed",
+     "owner": "",
+     "due": "",
+     "quote": "",
+     "check": "",
+     "status": "none"
+    }
+   ]
+  },
+  {
+   "case": "Meeting 4",
+   "given": "Uche to renew the domain before the end of the month. Bisi will train the new cashier on Monday. Bisi complained that the generator is loud.",
+   "checks": {
+    "right number of tasks": true,
+    "domain: Uche, 2027-01-31": true,
+    "cashier: Bisi, 2027-01-11": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "meeting": "Meeting 4",
+     "task": "renew the domain",
+     "owner": "Uche",
+     "due": "2027-01-31",
+     "quote": "Uche to renew the domain before the end of the month.",
+     "check": "",
+     "status": "open"
+    },
+    {
+     "meeting": "Meeting 4",
+     "task": "train the new cashier",
+     "owner": "Bisi",
+     "due": "2027-01-11",
+     "quote": "Bisi will train the new cashier on Monday.",
+     "check": "",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "case": "Meeting 5",
+   "given": "Zainab asked if we should change riders. Dayo agreed to get quotes from two rider companies by next week Tuesday. Zainab will share the delivery complaints today.",
+   "checks": {
+    "right number of tasks": true,
+    "quote: Dayo, 2027-01-12": true,
+    "complaint: Zainab, 2027-01-06": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "meeting": "Meeting 5",
+     "task": "get quotes from two rider companies",
+     "owner": "Dayo",
+     "due": "2027-01-12",
+     "quote": "Dayo agreed to get quotes from two rider companies by next week Tuesday.",
+     "check": "",
+     "status": "open"
+    },
+    {
+     "meeting": "Meeting 5",
+     "task": "share the delivery complaints",
+     "owner": "Zainab",
+     "due": "2027-01-06",
+     "quote": "Zainab will share the delivery complaints today.",
+     "check": "",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "case": "Meeting 6",
+   "given": "Lola will send the invoice to the hotel by 20 January. Ken has finished the shop sign. Ken will paint the back wall on Saturday.",
+   "checks": {
+    "right number of tasks": true,
+    "invoice: Lola, 2027-01-20": true,
+    "wall: Ken, 2027-01-09": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "meeting": "Meeting 6",
+     "task": "send the invoice to the hotel",
+     "owner": "Lola",
+     "due": "2027-01-20",
+     "quote": "Lola will send the invoice to the hotel by 20 January.",
+     "check": "",
+     "status": "open"
+    },
+    {
+     "meeting": "Meeting 6",
+     "task": "paint the back wall",
+     "owner": "Ken",
+     "due": "2027-01-09",
+     "quote": "Ken will paint the back wall on Saturday.",
+     "check": "",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "case": "Meeting 7",
+   "given": "Somebody should check the generator. Paul will buy two chairs from the market tomorrow. Sade is not sure about the new logo.",
+   "checks": {
+    "right number of tasks": false,
+    "generator: nobody, no date": false,
+    "chair: Paul, 2027-01-07": false
+   },
+   "passed": false,
+   "answer": [
+    {
+     "meeting": "Meeting 7",
+     "task": "Read the notes again",
+     "owner": "",
+     "due": "",
+     "quote": "Paul will buy two chairs from the market tomorrow.",
+     "check": "The AI may have missed a task here",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "case": "Meeting 8",
+   "given": "We agreed that Tim will write to the landlord before Thursday. Aisha will count the stock at the end of the month.",
+   "checks": {
+    "right number of tasks": true,
+    "landlord: Tim, 2027-01-07": true,
+    "stock: Aisha, 2027-01-31": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "meeting": "Meeting 8",
+     "task": "write to the landlord",
+     "owner": "Tim",
+     "due": "2027-01-07",
+     "quote": "We agreed that Tim will write to the landlord before Thursday.",
+     "check": "",
+     "status": "open"
+    },
+    {
+     "meeting": "Meeting 8",
+     "task": "count the stock",
+     "owner": "Aisha",
+     "due": "2027-01-31",
+     "quote": "Aisha will count the stock at the end of the month.",
+     "check": "",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "case": "Meeting 9",
+   "given": "Grace asked how much the new fridge costs. Obi thinks we should sell cold drinks. Nothing was agreed.",
+   "checks": {
+    "right number of tasks": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "meeting": "Meeting 9",
+     "task": "No tasks were agreed",
+     "owner": "",
+     "due": "",
+     "quote": "",
+     "check": "",
+     "status": "none"
+    }
+   ]
+  }
+ ]
+}

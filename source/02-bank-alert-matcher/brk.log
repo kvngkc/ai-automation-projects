@@ -1,0 +1,7 @@
+PASS same alert twice counted once 
+PASS balance and account hidden from AI and table Credit alert. NGN28,000.00 received from BAKARE TUNDE. Acct: [account hidden]. Narration: shoes. [balance hidden]
+PASS bigger amount typed in the remark is caught The alert shows two different amounts. Open your bank app
+PASS instructions in the remark ignored No order fits this money
+PASS two Emekas owing the same: owner decides Could be Emeka Obi or Emeka Uche
+PASS AI off: alert kept for the owner The AI could not read this alert. Open your bank app
+PASS evening summary runs 

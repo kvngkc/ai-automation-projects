@@ -1,0 +1,97 @@
+{
+ "passed": 10,
+ "total": 10,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "9 rows become 7 people",
+   "given": "9 rows become 7 people",
+   "checks": {
+    "9 rows become 7 people": true
+   },
+   "passed": true,
+   "answer": {}
+  },
+  {
+   "case": "Ada's two rows become one, longer name kept",
+   "given": "Ada's two rows become one, longer name kept",
+   "checks": {
+    "Ada's two rows become one, longer name kept": true
+   },
+   "passed": true,
+   "answer": {}
+  },
+  {
+   "case": "email kept when merging",
+   "given": "email kept when merging",
+   "checks": {
+    "email kept when merging": true
+   },
+   "passed": true,
+   "answer": {}
+  },
+  {
+   "case": "a comma inside a name is kept",
+   "given": "a comma inside a name is kept",
+   "checks": {
+    "a comma inside a name is kept": true
+   },
+   "passed": true,
+   "answer": {}
+  },
+  {
+   "case": "234(0) number fixed",
+   "given": "234(0) number fixed",
+   "checks": {
+    "234(0) number fixed": true
+   },
+   "passed": true,
+   "answer": {}
+  },
+  {
+   "case": "bad email flagged",
+   "given": "bad email flagged",
+   "checks": {
+    "bad email flagged": true
+   },
+   "passed": true,
+   "answer": {}
+  },
+  {
+   "case": "bad phone flagged",
+   "given": "bad phone flagged",
+   "checks": {
+    "bad phone flagged": true
+   },
+   "passed": true,
+   "answer": {}
+  },
+  {
+   "case": "no contact flagged",
+   "given": "no contact flagged",
+   "checks": {
+    "no contact flagged": true
+   },
+   "passed": true,
+   "answer": {}
+  },
+  {
+   "case": "O'Neil-Smith keeps its capitals",
+   "given": "O'Neil-Smith keeps its capitals",
+   "checks": {
+    "O'Neil-Smith keeps its capitals": true
+   },
+   "passed": true,
+   "answer": {}
+  },
+  {
+   "case": "two different Adas stay apart",
+   "given": "two different Adas stay apart",
+   "checks": {
+    "two different Adas stay apart": true
+   },
+   "passed": true,
+   "answer": {}
+  }
+ ]
+}

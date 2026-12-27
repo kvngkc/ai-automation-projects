@@ -1,0 +1,158 @@
+{
+ "name": "Payments 3. Evening summary",
+ "nodes": [
+  {
+   "id": "faa3ba1e-1673-53f8-a608-ead281eb9559",
+   "name": "Every day at 6 pm",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 18 * * *"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "1afbed9d-30a6-54ee-b586-6678e6d824a4",
+   "name": "Get the alerts",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "bank_alerts"
+    },
+    "filters": {
+     "conditions": []
+    },
+    "returnAll": true
+   },
+   "alwaysOutputData": true,
+   "executeOnce": true
+  },
+  {
+   "id": "dd12b197-1bce-5d2e-b7ce-f1f2c18096ac",
+   "name": "Get the orders",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "pay_orders"
+    },
+    "filters": {
+     "conditions": []
+    },
+    "returnAll": true
+   },
+   "alwaysOutputData": true,
+   "executeOnce": true
+  },
+  {
+   "id": "f8c0c098-4d05-56e0-a2a4-fa1830a825a0",
+   "name": "Write the summary",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const alerts = $('Get the alerts').all().map(i => i.json).filter(a => a.alert_id && a.at.slice(0, 10) === $now.toUTC().toISODate());\nconst orders = $('Get the orders').all().map(i => i.json).filter(o => o.order_no);\nconst esc = s => String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\nconst naira = n => '₦' + Number(n).toLocaleString('en-NG');\nconst part = (title, rows, line) => rows.length ? `<h2>${title}</h2>` + rows.map(r => `<p>${line(r)}</p>`).join('') : '';\nconst by = v => alerts.filter(a => a.verdict === v);\nconst got = [...by('matched'), ...by('part')].reduce((s, a) => s + a.amount, 0);\nconst ask = by('ask'), bad = by('not_trusted');\nconst owing = orders.filter(o => o.status !== 'paid');\nconst subject = `${naira(got)} matched today, ${ask.length + bad.length} to check`;\nconst html = `<h1>${subject}</h1>` +\n  part('Do not trust these', bad, a => `${naira(a.amount)} ${esc(a.payer)}. ${esc(a.why)}`) +\n  part('You decide', ask, a => `${naira(a.amount)} from ${esc(a.payer || 'unknown')}. ${esc(a.why)}`) +\n  part('Matched', by('matched'), a => `${naira(a.amount)}, ${esc(a.customer)}, order ${a.order_no}`) +\n  part('Still owing', owing, o => `${esc(o.customer)}: ${naira(o.amount - o.paid)}`) +\n  '<p>Look at your bank app balance before you release anything big.</p>';\nreturn [{ json: { subject, html, got, ask: ask.length, not_trusted: bad.length, owing: owing.map(o => ({ customer: o.customer, left: o.amount - o.paid })) } }];\n"
+   }
+  },
+  {
+   "id": "f2b05240-5758-5a92-acfe-2365b33d29d8",
+   "name": "Email it to me",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    880,
+    0
+   ],
+   "parameters": {
+    "sendTo": "PUT-YOUR-EMAIL-HERE",
+    "subject": "={{ $json.subject }}",
+    "message": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "disabled": true
+  }
+ ],
+ "connections": {
+  "Every day at 6 pm": {
+   "main": [
+    [
+     {
+      "node": "Get the alerts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get the alerts": {
+   "main": [
+    [
+     {
+      "node": "Get the orders",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get the orders": {
+   "main": [
+    [
+     {
+      "node": "Write the summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Write the summary": {
+   "main": [
+    [
+     {
+      "node": "Email it to me",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Africa/Lagos"
+ },
+ "active": false
+}

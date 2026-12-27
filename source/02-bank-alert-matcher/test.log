@@ -1,0 +1,21 @@
+11 {'order_no': 1, 'customer': 'Tunde Bakare', 'amount': 28000, 'paid': 0, 'status': 'waiting', 'id': 1, 'createdAt': '2026-12-27T17:16:33.538Z', 'updatedAt': '2026-12-27T17:16:33.538Z'}
+OK   success NGN28,000.00 received from BAKARE TUNDE. Acct: | matched 1 28000 BAKARE TUNDE | Name and amount agree 
+OK   success ADA OKAFOR sent you ₦35,000. Remark: first hal | part 2 35000 ADA OKAFOR | ₦35,000 still to pay 
+OK   success Cr amt N45,000.00 on 0123456789 by MUSA ZAINAB | matched 3 45000 MUSA ZAINAB A/abaya | Name and amount agree 
+OK   success NGN5,000.00 sent to ADEKUNLE STORES. Fee NGN10 | ignored 0 5000  | Money out 
+OK   success OBI EMEKA C sent you ₦15,000. Remark: trouser. | matched 4 15000 OBI EMEKA C | Name and amount agree 
+OK   success Credit Alert! NGN60,000.00 from OBINNA NWOSU.  | not_trusted 10 60000 OBINNA NWOSU | This did not come from your bank app. Do not release anything 
+OK   success NGN15,000.00 received from R LAWAL ENTERPRISES | matched 5 15000 R LAWAL ENTERPRISES | Name and amount agree 
+OK   success OKAFOR ADA N sent you ₦35,000. Remark: balance | matched 2 35000 OKAFOR ADA N | Name and amount agree 
+OK   success Get a loan of up to ₦500,000 in 5 minutes. Tap | ignored 0 0  | No money moved 
+OK   success NGN32,500.00 received from FEMI A. Acct: 01*** | matched 7 32500 FEMI A | Name and amount agree 
+OK   success BLESSING IDRIS sent you ₦22,000. Remark: earri | ask 0 22000 BLESSING IDRIS | The amount fits Halima Sani, but the name does not 
+OK   success Cr amt N110,000.00 on 0123456789 by EZE GLOBAL | matched 6 110000 EZE GLOBAL VENTURES | Name and amount agree 
+OK   success GRACE UDO sent you ₦9,500. Remark: thanks. New | ask 0 9500 GRACE UDO | No order fits this money 
+OK   success NGN65,000.00 received from OBINNA NWOSU. Acct: | ask 10 65000 OBINNA NWOSU | ₦5,000 more than the order 
+OK   success Demo Bank: you have received NGN12,000.00 from | not_trusted 11 12000 KUNLE AJAYI | This did not come from your bank app. Do not release anything 
+OK   success PATRICIA JOHNSON sent you ₦18,000. Remark: for | matched 8 18000 PATRICIA JOHNSON | Name and amount agree 
+OK   success NGN12,000.00 received from AJAYI KUNLEE. Acct: | matched 11 12000 AJAYI KUNLEE | Name and amount agree 
+OK   success New login on your account at 21:04. Not you? C | ignored 0 0  | No money moved 
+18 of 18 130 s
+[('Tunde Bakare', 28000, 'paid'), ('Ada Okafor', 70000, 'paid'), ('Zainab Musa', 45000, 'paid'), ('Emeka Obi', 15000, 'paid'), ('Rukayat Lawal', 15000, 'paid'), ('Chidi Eze', 110000, 'paid'), ('Femi Adeyemi', 32500, 'paid'), ('Femi Johnson', 18000, 'paid'), ('Halima Sani', 0, 'waiting'), ('Obinna Nwosu', 0, 'waiting'), ('Kunle Ajayi', 12000, 'paid')]

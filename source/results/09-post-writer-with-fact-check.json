@@ -1,0 +1,115 @@
+{
+ "passed": 3,
+ "total": 3,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "Canvas tote bag",
+   "given": "Made from thick cotton canvas; Holds up to 10 kg; Can be washed at 30 degrees; Comes in black and cream",
+   "checks": {
+    "three posts": true,
+    "no new numbers": true,
+    "none rejected": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "product": "Canvas tote bag",
+     "text": "Love a sturdy bag for daily use? Our tote is made from thick cotton canvas, so it’s strong and holds up well through everyday wear.",
+     "fact": "Made from thick cotton canvas",
+     "status": "waiting for approval",
+     "check": "Not in the facts: \"strong\", \"holds up well through everyday wear\"",
+     "tries": 1
+    },
+    {
+     "product": "Canvas tote bag",
+     "text": "Need a bag that can carry a lot? This tote holds up to 10 kg, making it great for groceries, books, or weekend trips.",
+     "fact": "Holds up to 10 kg",
+     "status": "waiting for approval",
+     "check": "",
+     "tries": 1
+    },
+    {
+     "product": "Canvas tote bag",
+     "text": "Worried about stains or wear? You can wash it at 30 degrees, so it stays clean and fresh with simple care.",
+     "fact": "Can be washed at 30 degrees",
+     "status": "waiting for approval",
+     "check": "Not in the facts: \"stays clean and fresh with simple care\"",
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "case": "Home cleaning service",
+   "given": "Two cleaners come together; They bring their own mops and soap; Bookings are made on WhatsApp; Open Monday to Saturday",
+   "checks": {
+    "three posts": true,
+    "no new numbers": true,
+    "none rejected": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "product": "Home cleaning service",
+     "text": "Need extra cleaning power? We send two friendly cleaners together to tackle your home with fresh energy and teamwork.",
+     "fact": "Two cleaners come together",
+     "status": "waiting for approval",
+     "check": "Not in the facts: \"Need extra cleaning power?\", \"tackle your home with fresh energy and teamwork\"",
+     "tries": 1
+    },
+    {
+     "product": "Home cleaning service",
+     "text": "No need to worry about supplies — our cleaners bring their own mops and soap, so you just relax and enjoy clean spaces.",
+     "fact": "They bring their own mops and soap",
+     "status": "waiting for approval",
+     "check": "",
+     "tries": 1
+    },
+    {
+     "product": "Home cleaning service",
+     "text": "Want to book? Just message us on WhatsApp. It’s quick, easy, and the simplest way to get your cleaning scheduled.",
+     "fact": "Bookings are made on WhatsApp",
+     "status": "waiting for approval",
+     "check": "Not in the facts: \"It’s quick, easy, and the simplest way to get your cleaning scheduled\"",
+     "tries": 1
+    }
+   ]
+  },
+  {
+   "case": "Computer class for beginners",
+   "given": "Classes hold on Saturdays; Each class has at most 8 students; Students use the school's laptops; Topics are typing, email and Excel",
+   "checks": {
+    "three posts": true,
+    "no new numbers": true,
+    "none rejected": true
+   },
+   "passed": true,
+   "answer": [
+    {
+     "product": "Computer class for beginners",
+     "text": "Saturdays are when our beginner computer classes take place. That’s when you can join and start learning together with others.",
+     "fact": "Classes hold on Saturdays",
+     "status": "waiting for approval",
+     "check": "",
+     "tries": 2
+    },
+    {
+     "product": "Computer class for beginners",
+     "text": "Each class has only a small group of students, so you get plenty of attention and hands-on help during the session.",
+     "fact": "Each class has at most 8 students",
+     "status": "waiting for approval",
+     "check": "Not in the facts: \"you get plenty of attention\", \"hands-on help during the session\"",
+     "tries": 2
+    },
+    {
+     "product": "Computer class for beginners",
+     "text": "You’ll use the school’s laptops during class. No need to bring your own — just show up ready to learn and try things out.",
+     "fact": "Students use the school's laptops",
+     "status": "waiting for approval",
+     "check": "",
+     "tries": 2
+    }
+   ]
+  }
+ ]
+}

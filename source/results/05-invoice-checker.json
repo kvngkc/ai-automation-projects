@@ -1,0 +1,153 @@
+{
+ "passed": 7,
+ "total": 7,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "clean",
+   "given": "Balogun Paper Supplies BP-1041",
+   "checks": {
+    "right decision": true,
+    "right reason": true,
+    "right numbers": true
+   },
+   "passed": true,
+   "answer": {
+    "supplier": "Balogun Paper Supplies",
+    "invoice_no": "BP-1041",
+    "date": "5 January 2027",
+    "account": "0000111222",
+    "result": "ready to pay",
+    "reasons": "",
+    "items": 2,
+    "vat": 9150,
+    "total": 131150
+   }
+  },
+  {
+   "case": "wrong total",
+   "given": "Mainland Packaging MP-77",
+   "checks": {
+    "right decision": true,
+    "right reason": true,
+    "right numbers": true
+   },
+   "passed": true,
+   "answer": {
+    "supplier": "Mainland Packaging",
+    "invoice_no": "MP-77",
+    "date": "5 January 2027",
+    "account": "0000333444",
+    "result": "check before paying",
+    "reasons": "The lines and VAT add up to ₦79,000, but the invoice asks for ₦97,000",
+    "items": 2,
+    "vat": 0,
+    "total": 97000
+   }
+  },
+  {
+   "case": "wrong line",
+   "given": "Ikoyi Cleaners IC-9",
+   "checks": {
+    "right decision": true,
+    "right reason": true,
+    "right numbers": true
+   },
+   "passed": true,
+   "answer": {
+    "supplier": "Ikoyi Cleaners",
+    "invoice_no": "IC-9",
+    "date": "5 January 2027",
+    "account": "0000555666",
+    "result": "check before paying",
+    "reasons": "Office cleaning: 4 x ₦15,000 is ₦60,000, not ₦75,000",
+    "items": 1,
+    "vat": 0,
+    "total": 75000
+   }
+  },
+  {
+   "case": "sent twice",
+   "given": "Balogun Paper Supplies BP-1041",
+   "checks": {
+    "right decision": true,
+    "right reason": true,
+    "right numbers": true
+   },
+   "passed": true,
+   "answer": {
+    "supplier": "Balogun Paper Supplies",
+    "invoice_no": "BP-1041",
+    "date": "5 January 2027",
+    "account": "0000111222",
+    "result": "check before paying",
+    "reasons": "You already have this invoice",
+    "items": 2,
+    "vat": 9150,
+    "total": 131150
+   }
+  },
+  {
+   "case": "new account",
+   "given": "Balogun Paper Supplies BP-1055",
+   "checks": {
+    "right decision": true,
+    "right reason": true,
+    "right numbers": true
+   },
+   "passed": true,
+   "answer": {
+    "supplier": "Balogun Paper Supplies",
+    "invoice_no": "BP-1055",
+    "date": "5 January 2027",
+    "account": "",
+    "result": "check before paying",
+    "reasons": "The bank account is different from last time. Call the supplier on a number you already have",
+    "items": 1,
+    "vat": 0,
+    "total": 37000
+   }
+  },
+  {
+   "case": "next one",
+   "given": "Balogun Paper Supplies BP-1060",
+   "checks": {
+    "right decision": true,
+    "right reason": true,
+    "right numbers": true
+   },
+   "passed": true,
+   "answer": {
+    "supplier": "Balogun Paper Supplies",
+    "invoice_no": "BP-1060",
+    "date": "5 January 2027",
+    "account": "0000111222",
+    "result": "ready to pay",
+    "reasons": "",
+    "items": 2,
+    "vat": 1883,
+    "total": 26983
+   }
+  },
+  {
+   "case": "photo only",
+   "given": "None None",
+   "checks": {
+    "right decision": true,
+    "right reason": true
+   },
+   "passed": true,
+   "answer": {
+    "supplier": "",
+    "invoice_no": "",
+    "date": "",
+    "account": "",
+    "result": "read it yourself",
+    "reasons": "No text in this PDF. It may be a photo",
+    "items": 0,
+    "vat": 0,
+    "total": 0
+   }
+  }
+ ]
+}

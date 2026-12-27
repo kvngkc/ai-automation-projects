@@ -1,0 +1,151 @@
+{
+ "name": "Payments 0. Set up (run once)",
+ "nodes": [
+  {
+   "id": "d45768bb-9fac-5b34-8400-0d5d5c442f46",
+   "name": "Press this once",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "8bab3377-4980-5795-99b1-b62236d048d4",
+   "name": "Make the alerts table",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "resource": "table",
+    "operation": "create",
+    "tableName": "bank_alerts",
+    "columns": {
+     "column": [
+      {
+       "name": "alert_id",
+       "type": "string"
+      },
+      {
+       "name": "at",
+       "type": "string"
+      },
+      {
+       "name": "app",
+       "type": "string"
+      },
+      {
+       "name": "text",
+       "type": "string"
+      },
+      {
+       "name": "amount",
+       "type": "number"
+      },
+      {
+       "name": "payer",
+       "type": "string"
+      },
+      {
+       "name": "verdict",
+       "type": "string"
+      },
+      {
+       "name": "why",
+       "type": "string"
+      },
+      {
+       "name": "order_no",
+       "type": "number"
+      },
+      {
+       "name": "customer",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {
+     "createIfNotExists": true
+    }
+   },
+   "executeOnce": true
+  },
+  {
+   "id": "bb3c367b-4524-5eda-ab88-ec130cd996de",
+   "name": "Make the orders table",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "resource": "table",
+    "operation": "create",
+    "tableName": "pay_orders",
+    "columns": {
+     "column": [
+      {
+       "name": "order_no",
+       "type": "number"
+      },
+      {
+       "name": "customer",
+       "type": "string"
+      },
+      {
+       "name": "amount",
+       "type": "number"
+      },
+      {
+       "name": "paid",
+       "type": "number"
+      },
+      {
+       "name": "status",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {
+     "createIfNotExists": true
+    }
+   },
+   "executeOnce": true
+  }
+ ],
+ "connections": {
+  "Press this once": {
+   "main": [
+    [
+     {
+      "node": "Make the alerts table",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Make the alerts table": {
+   "main": [
+    [
+     {
+      "node": "Make the orders table",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Africa/Lagos"
+ },
+ "active": false
+}

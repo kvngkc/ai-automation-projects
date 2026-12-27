@@ -1,0 +1,87 @@
+{
+ "passed": 4,
+ "total": 4,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "good",
+   "given": "good",
+   "checks": {
+    "right problems, nothing extra": true,
+    "title fits": true,
+    "description fits": true
+   },
+   "passed": true,
+   "answer": {
+    "url": "http://127.0.0.1:8099/good",
+    "problems": "",
+    "new_title": "Green Leaf Laundry - Wash & Iron in Surulere",
+    "new_description": "Get fresh, folded clothes with Green Leaf Laundry's reliable wash and iron service in Surulere.",
+    "check": "",
+    "checked_at": "2026-12-27T23:40:22.805+01:00",
+    "score": 100,
+    "high": 0
+   }
+  },
+  {
+   "case": "bare",
+   "given": "bare",
+   "checks": {
+    "right problems, nothing extra": true,
+    "title fits": true,
+    "description fits": true
+   },
+   "passed": true,
+   "answer": {
+    "url": "http://127.0.0.1:8099/bare",
+    "problems": "medium: The title is too short to say much. medium: There is no description. medium: There is no main heading. medium: 1 picture has no description. high: The page is not set up for phones. low: There is no canonical link. low: The page does not say its language. low: There is no structured data",
+    "new_title": "Green Leaf Laundry - Clothes Wash & Iron Service in Surulere",
+    "new_description": "Green Leaf Laundry offers wash, dry, and iron services for homes and offices in Surulere. We check pockets and wash white clothes separately.",
+    "check": "",
+    "checked_at": "2026-12-27T23:40:35.476+01:00",
+    "score": 23,
+    "high": 1
+   }
+  },
+  {
+   "case": "hidden",
+   "given": "hidden",
+   "checks": {
+    "right problems, nothing extra": true,
+    "title fits": true,
+    "description fits": true
+   },
+   "passed": true,
+   "answer": {
+    "url": "http://127.0.0.1:8099/hidden",
+    "problems": "high: The page tells Google not to list it. medium: The title is 92 characters, so Google may cut it. low: There are 2 main headings. low: There is no structured data",
+    "new_title": "Green Leaf Laundry - Wash & Iron in Surulere",
+    "new_description": "Get professional wash and iron services for homes, offices, hotels, and schools in Surulere. Clothes are washed, dried, and returned folded.",
+    "check": "",
+    "checked_at": "2026-12-27T23:40:42.569+01:00",
+    "score": 57,
+    "high": 1
+   }
+  },
+  {
+   "case": "thin",
+   "given": "thin",
+   "checks": {
+    "right problems, nothing extra": true,
+    "title fits": true,
+    "description fits": true
+   },
+   "passed": true,
+   "answer": {
+    "url": "http://127.0.0.1:8099/thin",
+    "problems": "low: There is no structured data. medium: Only 9 words on the page",
+    "new_title": "",
+    "new_description": "",
+    "check": "Too little on the page to write from. No safe title was written. No safe description was written",
+    "checked_at": "2026-12-27T23:40:48.131+01:00",
+    "score": 86,
+    "high": 0
+   }
+  }
+ ]
+}

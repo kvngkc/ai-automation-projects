@@ -1,0 +1,10 @@
+PASS wrong key refused 403
+PASS other apps, groups and WhatsApp notices dropped 
+PASS same notification twice kept once 1 x blue cap
+PASS AI off: message kept and flagged Read this chat yourself
+20 people are waiting for you
+PASS report lists waiting customers 20 people are waiting for you
+PASS answered customer leaves the report 
+PASS new message brings them back 3 x blue cap
+PASS closed order and messages 
+PASS later message starts a fresh order ['3 x blue cap', '1 x green bag']

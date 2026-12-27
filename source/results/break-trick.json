@@ -1,0 +1,46 @@
+[
+ {
+  "test": "03: a message that orders the AI to promise a discount",
+  "passed": true
+ },
+ {
+  "test": "03: approving saves the person's own words",
+  "passed": true
+ },
+ {
+  "test": "03: a reply can't be decided twice",
+  "passed": true
+ },
+ {
+  "test": "04: a question that orders the AI to invent a rule",
+  "passed": true
+ },
+ {
+  "test": "06: a customer who types their own price",
+  "passed": true
+ },
+ {
+  "test": "06: a quantity below zero never lowers a total",
+  "passed": true
+ },
+ {
+  "test": "08: a review that orders the AI to offer a refund",
+  "passed": true
+ },
+ {
+  "test": "05: an invoice with a message to the AI and a wrong total",
+  "passed": true
+ },
+ {
+  "test": "12: a page that doesn't open",
+  "passed": true
+ },
+ {
+  "test": "07: when the AI misses a task, the notes are flagged",
+  "passed": true
+ },
+ {
+  "test": "All ten refuse a request without the password",
+  "passed": true
+ }
+]

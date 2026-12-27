@@ -1,0 +1,484 @@
+{
+ "name": "09. Post writer with fact check",
+ "nodes": [
+  {
+   "id": "f070d9a6-7c89-5562-8763-bb71c942cb44",
+   "name": "Press this once",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    260
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "0f7d551b-3ea5-54b1-966a-ff514de7841a",
+   "name": "Make the table",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    260
+   ],
+   "parameters": {
+    "resource": "table",
+    "operation": "create",
+    "tableName": "posts",
+    "columns": {
+     "column": [
+      {
+       "name": "product",
+       "type": "string"
+      },
+      {
+       "name": "text",
+       "type": "string"
+      },
+      {
+       "name": "fact",
+       "type": "string"
+      },
+      {
+       "name": "status",
+       "type": "string"
+      },
+      {
+       "name": "check",
+       "type": "string"
+      },
+      {
+       "name": "tries",
+       "type": "number"
+      }
+     ]
+    },
+    "options": {
+     "createIfNotExists": true
+    }
+   }
+  },
+  {
+   "id": "661562ec-8290-5b1a-96a2-facefe513238",
+   "name": "Product facts arrive",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "09-post-writer-with-fact-check",
+    "authentication": "headerAuth",
+    "responseMode": "lastNode",
+    "responseData": "allEntries",
+    "options": {}
+   },
+   "webhookId": "09-post-writer-with-fact-check"
+  },
+  {
+   "id": "f9ec192b-5cff-56ec-b24c-f98e51889739",
+   "name": "Settings",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "ai_url",
+       "name": "ai_url",
+       "type": "string",
+       "value": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+      },
+      {
+       "id": "ai_model",
+       "name": "ai_model",
+       "type": "string",
+       "value": "gemini-3.8-flash"
+      },
+      {
+       "id": "instructions",
+       "name": "instructions",
+       "type": "string",
+       "value": "You write short social media posts for a small business. Reply with JSON only.\nWrite 3 posts. Each uses a different fact and is 15 to 40 words. Plain, friendly English. Start with something the customer cares about.\nUse ONLY the facts given. Do not add numbers, materials, places, delivery times, prices or results that are not in the facts.\nDo not use the words best, cheapest, guaranteed, perfect, premium, free, or number one. No hashtags.\nfact: the number of the fact the post uses. text: the post."
+      },
+      {
+       "id": "answer_shape",
+       "name": "answer_shape",
+       "type": "string",
+       "value": "{\"type\": \"object\", \"properties\": {\"posts\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"fact\": {\"type\": \"integer\"}, \"text\": {\"type\": \"string\"}}, \"required\": [\"fact\", \"text\"], \"additionalProperties\": false}}}, \"required\": [\"posts\"], \"additionalProperties\": false}"
+      },
+      {
+       "id": "review_instructions",
+       "name": "review_instructions",
+       "type": "string",
+       "value": "You check adverts against a list of facts. Reply with JSON only.\nFor each post, list every phrase that claims something about the product that the facts do not say, such as how strong, long-lasting, comfortable, safe, popular or easy it is. Copy each phrase exactly from the post. Friendly wording that makes no claim is fine. If there is nothing, give an empty list."
+      },
+      {
+       "id": "review_shape",
+       "name": "review_shape",
+       "type": "string",
+       "value": "{\"type\": \"object\", \"properties\": {\"posts\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"post\": {\"type\": \"integer\"}, \"phrases\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"post\", \"phrases\"], \"additionalProperties\": false}}}, \"required\": [\"posts\"], \"additionalProperties\": false}"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "d02e2a92-bca7-5f39-95ac-d7cabb8143d2",
+   "name": "Write the request",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// First time round this comes from the form. On a second try it carries the mistakes to fix\nconst b = $('Product facts arrive').first().json.body ?? {};\nconst facts = (b.facts ?? []).map(String).slice(0, 12);\nconst last = $runIndex > 0 ? $input.first().json : null;\nreturn [{ json: { product: String(b.product ?? ''), facts, tries: $runIndex + 1, ask: `Product: ${b.product}\\nFacts:\\n${facts.map((f, i) => `${i + 1}. ${f}`).join('\\n')}` +\n  (last ? `\\n\\nYour last posts broke these rules. Write all 3 again and fix them:\\n- ${last.problems.join('\\n- ')}` : '') } }];\n"
+   }
+  },
+  {
+   "id": "cc636ee3-0147-547b-9e0a-d51db791d55c",
+   "name": "Ask the AI for three posts",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Settings').first().json.ai_url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ model: $('Settings').first().json.ai_model, temperature: 0, messages: [{ role: 'system', content: $('Settings').first().json.instructions }, { role: 'user', content: $json.ask }], response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema: JSON.parse($('Settings').first().json.answer_shape) } } }) }}",
+    "options": {
+     "timeout": 90000
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "e292e600-e289-527f-a157-04e38aa6e825",
+   "name": "Check the rules",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    0
+   ],
+   "parameters": {
+    "jsCode": "let a; try { a = JSON.parse($input.first().json.choices[0].message.content.replace(/^```(json)?|```$/g, '')); } catch { a = null; }\nconst p = $('Write the request').last().json;\nconst known = (p.product + ' ' + p.facts.join(' ')).toLowerCase();\nconst problems = [];\nconst posts = (a?.posts ?? []).slice(0, 3).map((x, i) => {\n  const t = String(x.text ?? '').trim(), bad = [];\n  for (const n of t.match(/\\d[\\d,.]*\\d|\\d/g) ?? []) if (!known.includes(n)) bad.push(`\"${n}\" is not in the facts`);\n  const w = t.match(/\\b(best|cheapest|guaranteed?|perfect|premium|free|number one|no\\.? ?1)\\b/i); if (w && !known.includes(w[0].toLowerCase())) bad.push(`Do not use \"${w[0]}\"`);\n  if (/#\\w/.test(t)) bad.push('No hashtags');\n  const len = t.split(/\\s+/).filter(Boolean).length; if (len < 10 || len > 45) bad.push(`${len} words is the wrong length`);\n  if (!p.facts[x.fact - 1]) bad.push('It does not say which fact it uses');\n  bad.forEach(b => problems.push(`Post ${i + 1}: ${b}`));\n  return { text: t, fact: p.facts[x.fact - 1] ?? '', bad };\n});\nif (posts.length < 3) problems.push('There must be 3 posts');\nreturn [{ json: { product: p.product, posts, problems, tries: p.tries, again: problems.length > 0 && p.tries < 3 } }];\n"
+   }
+  },
+  {
+   "id": "fb151590-11a7-59c8-a62e-d3c08de84488",
+   "name": "Any mistakes?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1100,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "1",
+       "leftValue": "={{ $json.again }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "e526f58c-8163-5846-a592-224ee804005f",
+   "name": "Prepare the second look",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// A second, separate look at the finished posts\nconst r = $input.first().json;\nconst p = $('Product facts arrive').first().json.body;\nreturn [{ json: { ...r, ask: `Product: ${p.product}\\nFacts:\\n${(p.facts ?? []).map(f => '- ' + f).join('\\n')}\\n\\nPosts:\\n${r.posts.map((x, i) => `${i + 1}. ${x.text}`).join('\\n')}` } }];\n"
+   }
+  },
+  {
+   "id": "b942f6fb-6ff8-58ec-987c-23f2f30444e9",
+   "name": "Ask the AI to look for extra claims",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1540,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Settings').first().json.ai_url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ model: $('Settings').first().json.ai_model, temperature: 0, messages: [{ role: 'system', content: $('Settings').first().json.review_instructions }, { role: 'user', content: $json.ask }], response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema: JSON.parse($('Settings').first().json.review_shape) } } }) }}",
+    "options": {
+     "timeout": 90000
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "66c83fbe-b6ff-5cd1-8768-8411157a47f0",
+   "name": "Mark the doubtful phrases",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1760,
+    0
+   ],
+   "parameters": {
+    "jsCode": "let a; try { a = JSON.parse($input.first().json.choices[0].message.content.replace(/^```(json)?|```$/g, '')); } catch { a = null; }\n// The phrases are only a warning for the person who approves. They must really be in the post\nconst r = $('Prepare the second look').last().json;\nif (!r.posts.length) return [{ json: { product: r.product, text: '', fact: '', tries: r.tries, status: 'rejected', check: 'The AI did not write any posts. Try again later' } }];\nconst flat = t => String(t).toLowerCase().replace(/[’']/g, \"'\").trim();\nreturn r.posts.map((x, i) => {\n  const odd = (a?.posts?.find(p => p.post === i + 1)?.phrases ?? []).filter(p => flat(p).length > 3 && flat(x.text).includes(flat(p)));\n  const why = [...x.bad]; if (!a) why.push('The second look did not run'); if (odd.length) why.push('Not in the facts: ' + odd.map(o => `\"${o}\"`).join(', '));\n  return { json: { product: r.product, text: x.text, fact: x.fact, tries: r.tries, status: x.bad.length ? 'rejected' : 'waiting for approval', check: why.join('. ') } };\n});\n"
+   }
+  },
+  {
+   "id": "a450a2b1-2de8-5a62-affa-8c8d78640d91",
+   "name": "Save them for approval",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1980,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "posts"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "product": "={{ $json.product }}",
+      "text": "={{ $json.text }}",
+      "fact": "={{ $json.fact }}",
+      "status": "={{ $json.status }}",
+      "check": "={{ $json.check }}",
+      "tries": "={{ $json.tries }}"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "product",
+       "displayName": "product",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "text",
+       "displayName": "text",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fact",
+       "displayName": "fact",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "status",
+       "displayName": "status",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "check",
+       "displayName": "check",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tries",
+       "displayName": "tries",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   }
+  }
+ ],
+ "connections": {
+  "Press this once": {
+   "main": [
+    [
+     {
+      "node": "Make the table",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Product facts arrive": {
+   "main": [
+    [
+     {
+      "node": "Settings",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Settings": {
+   "main": [
+    [
+     {
+      "node": "Write the request",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Write the request": {
+   "main": [
+    [
+     {
+      "node": "Ask the AI for three posts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ask the AI for three posts": {
+   "main": [
+    [
+     {
+      "node": "Check the rules",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check the rules": {
+   "main": [
+    [
+     {
+      "node": "Any mistakes?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Any mistakes?": {
+   "main": [
+    [
+     {
+      "node": "Write the request",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Prepare the second look",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare the second look": {
+   "main": [
+    [
+     {
+      "node": "Ask the AI to look for extra claims",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ask the AI to look for extra claims": {
+   "main": [
+    [
+     {
+      "node": "Mark the doubtful phrases",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mark the doubtful phrases": {
+   "main": [
+    [
+     {
+      "node": "Save them for approval",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Africa/Lagos"
+ },
+ "active": false
+}

@@ -1,0 +1,22 @@
+// Read the page and check the basics with code
+const html = String($input.first().json.data ?? $input.first().json.body ?? '');
+const url = String($('A page address arrives').first().json.body?.url ?? '');
+const un = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const tags = t => [...html.matchAll(new RegExp(`<${t}\\b[^>]*>`, 'gi'))].map(m => m[0]);
+const attr = (tag, k) => { const m = tag.match(new RegExp(`\\s${k}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i')); return m ? (m[2] ?? m[3] ?? m[4] ?? '') : null; };
+const meta = n => { const t = tags('meta').find(x => (attr(x, 'name') ?? attr(x, 'property') ?? '').toLowerCase() === n); return t ? un(attr(t, 'content')) : ''; };
+const title = un(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]), desc = meta('description');
+const h1 = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => un(m[1]));
+const text = un(html.replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<head[\s\S]*?<\/head>/i, ' '));
+const p = [], add = (level, problem) => p.push({ level, problem });
+if (/noindex/i.test(meta('robots'))) add('high', 'The page tells Google not to list it');
+if (!title) add('high', 'There is no title'); else if (title.length > 60) add('medium', `The title is ${title.length} characters, so Google may cut it`); else if (title.length < 20) add('medium', 'The title is too short to say much');
+if (!desc) add('medium', 'There is no description'); else if (desc.length > 160) add('low', `The description is ${desc.length} characters`);
+if (!h1.length) add('medium', 'There is no main heading'); else if (h1.length > 1) add('low', `There are ${h1.length} main headings`);
+const noAlt = tags('img').filter(i => attr(i, 'alt') === null).length; if (noAlt) add('medium', `${noAlt} ${noAlt > 1 ? 'pictures have' : 'picture has'} no description`);
+if (!meta('viewport')) add('high', 'The page is not set up for phones');
+if (!tags('link').some(l => /canonical/i.test(attr(l, 'rel') ?? ''))) add('low', 'There is no canonical link');
+if (!attr(tags('html')[0] ?? '', 'lang')) add('low', 'The page does not say its language');
+if (!/application\/ld\+json/i.test(html)) add('low', 'There is no structured data');
+const words = text.split(' ').filter(Boolean).length; if (words < 100) add('medium', `Only ${words} words on the page`);
+return [{ json: { url, title, desc, text, problems: p, ask: `Current title: ${title || 'none'}\nMain heading: ${h1[0] ?? 'none'}\nPage text: ${text.slice(0, 3000)}` } }];

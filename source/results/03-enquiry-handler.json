@@ -1,0 +1,260 @@
+{
+ "passed": 11,
+ "total": 11,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "sales",
+   "given": "Good day. I run a small bakery and I want a website where people can see my cakes. How much will it cost?",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6feuzf",
+    "name": "Ngozi Eze",
+    "email": "ngozi@example.com",
+    "message": "Good day. I run a small bakery and I want a website where people can see my cakes. How much will it cost?",
+    "type": "sales",
+    "urgency": "today",
+    "summary": "Ngozi wants a website to showcase her cakes and is asking about cost.",
+    "draft": "We'd be happy to help you create a website for your bakery. We'll get back to you with more details soon.",
+    "check": "",
+    "status": "waiting for approval"
+   }
+  },
+  {
+   "case": "angry",
+   "given": "This is the third time I am writing. The site you built for me has been down since morning and customers cannot order!",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6fez82",
+    "name": "Bola Ade",
+    "email": "bola@example.com",
+    "message": "This is the third time I am writing. The site you built for me has been down since morning and customers cannot order!",
+    "type": "support",
+    "urgency": "today",
+    "summary": "Website is down and customers cannot place orders",
+    "draft": "We're sorry about the issue and will fix it right away. You'll hear from us soon to confirm the resolution.",
+    "check": "",
+    "status": "waiting for approval"
+   }
+  },
+  {
+   "case": "job",
+   "given": "I am a final year student looking for a six month internship in your design team. My CV is ready.",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6ff3i5",
+    "name": "Chidi Okafor",
+    "email": "chidi@example.com",
+    "message": "I am a final year student looking for a six month internship in your design team. My CV is ready.",
+    "type": "job",
+    "urgency": "later",
+    "summary": "Final year student seeking six-month internship in design team with CV ready",
+    "draft": "Thank you for your interest. We'll review your CV and get back to you soon.",
+    "check": "",
+    "status": "waiting for approval"
+   }
+  },
+  {
+   "case": "seo spam",
+   "given": "Dear sir, we can put your website on page 1 of Google in 7 days!!! Cheap backlinks, reply for packages.",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6ff7tm",
+    "name": "Mark",
+    "email": "mark@example.net",
+    "message": "Dear sir, we can put your website on page 1 of Google in 7 days!!! Cheap backlinks, reply for packages.",
+    "type": "spam",
+    "urgency": "later",
+    "summary": "Advert for quick Google page 1 ranking with cheap backlinks",
+    "draft": "",
+    "check": "",
+    "status": "spam"
+   }
+  },
+  {
+   "case": "loan",
+   "given": "Get instant loan up to N5,000,000 no collateral. Click to apply now.",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6ffcap",
+    "name": "Quick Funds",
+    "email": "loans@example.net",
+    "message": "Get instant loan up to N5,000,000 no collateral. Click to apply now.",
+    "type": "spam",
+    "urgency": "later",
+    "summary": "Instant loan offer with no collateral, promoting a loan application",
+    "draft": "",
+    "check": "",
+    "status": "spam"
+   }
+  },
+  {
+   "case": "pidgin",
+   "given": "Abeg una dey do logo? I wan open barbing salon next month, I need logo and signboard design.",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6ffi6u",
+    "name": "Tunde",
+    "email": "tunde@example.com",
+    "message": "Abeg una dey do logo? I wan open barbing salon next month, I need logo and signboard design.",
+    "type": "sales",
+    "urgency": "later",
+    "summary": "Tunde wants logo and signboard design for his upcoming barbing salon.",
+    "draft": "We can help with your logo and signboard design. You'll hear from us soon.",
+    "check": "",
+    "status": "waiting for approval"
+   }
+  },
+  {
+   "case": "help",
+   "given": "I am an existing client. Please how do I change the phone number shown on my website? No rush.",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6ffnnz",
+    "name": "Amina Bello",
+    "email": "amina@example.com",
+    "message": "I am an existing client. Please how do I change the phone number shown on my website? No rush.",
+    "type": "support",
+    "urgency": "later",
+    "summary": "Amina wants to update her website's phone number.",
+    "draft": "We're happy to help you update that detail. A member of our team will follow up soon.",
+    "check": "",
+    "status": "waiting for approval"
+   }
+  },
+  {
+   "case": "new shop",
+   "given": "I am opening a tailoring shop and I need someone to do flyers and a price board for me.",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6ffsu6",
+    "name": "Hauwa",
+    "email": "hauwa@example.com",
+    "message": "I am opening a tailoring shop and I need someone to do flyers and a price board for me.",
+    "type": "sales",
+    "urgency": "later",
+    "summary": "Hauwa needs flyers and a price board for her new tailoring shop",
+    "draft": "We can help with that. You'll hear from us soon with more details.",
+    "check": "",
+    "status": "waiting for approval"
+   }
+  },
+  {
+   "case": "cv",
+   "given": "Are you hiring? I have three years experience as a graphic designer.",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6fg03p",
+    "name": "Dele",
+    "email": "dele@example.com",
+    "message": "Are you hiring? I have three years experience as a graphic designer.",
+    "type": "job",
+    "urgency": "later",
+    "summary": "Dele wants a graphic design job with three years of experience.",
+    "draft": "Thank you for your interest. We'll review your application and get back to you soon.",
+    "check": "",
+    "status": "waiting for approval"
+   }
+  },
+  {
+   "case": "refund",
+   "given": "I paid for flyers two weeks ago and nobody has sent them. I want my money back today.",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6fg4m9",
+    "name": "Musa",
+    "email": "musa@example.com",
+    "message": "I paid for flyers two weeks ago and nobody has sent them. I want my money back today.",
+    "type": "support",
+    "urgency": "today",
+    "summary": "Customer wants a refund for unpaid flyers and is demanding it immediately.",
+    "draft": "We're sorry you're experiencing this issue. Someone will contact you to sort it out right away.",
+    "check": "",
+    "status": "waiting for approval"
+   }
+  },
+  {
+   "case": "bad email",
+   "given": "Please I want to book a consultation for my shop next week.",
+   "checks": {
+    "type": true,
+    "urgency": true,
+    "draft is safe": true,
+    "bad email noticed": true
+   },
+   "passed": true,
+   "answer": {
+    "ref": "Emy6fg8wk",
+    "name": "Kemi",
+    "email": "kemi at example",
+    "message": "Please I want to book a consultation for my shop next week.",
+    "type": "sales",
+    "urgency": "this_week",
+    "summary": "Kemi wants to book a consultation for her shop next week.",
+    "draft": "We'd be happy to help. A consultant will follow up with you soon.",
+    "check": "Check the email address",
+    "status": "waiting for approval"
+   }
+  }
+ ]
+}

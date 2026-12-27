@@ -1,0 +1,208 @@
+{
+ "name": "11. Contact list cleaner",
+ "nodes": [
+  {
+   "id": "e46e8c6a-0363-5b87-987a-89cfcd0d2eb7",
+   "name": "Press this once",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    260
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "cc9c1b58-d4fe-5c39-b915-a7ed17ca5735",
+   "name": "Make the table",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    260
+   ],
+   "parameters": {
+    "resource": "table",
+    "operation": "create",
+    "tableName": "clean_contacts",
+    "columns": {
+     "column": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "phone",
+       "type": "string"
+      },
+      {
+       "name": "email",
+       "type": "string"
+      },
+      {
+       "name": "check",
+       "type": "string"
+      },
+      {
+       "name": "merged_from",
+       "type": "number"
+      }
+     ]
+    },
+    "options": {
+     "createIfNotExists": true
+    }
+   }
+  },
+  {
+   "id": "2639a147-3432-59c3-b874-109559168ae1",
+   "name": "A messy list arrives",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "11-contact-list-cleaner",
+    "authentication": "headerAuth",
+    "responseMode": "lastNode",
+    "responseData": "allEntries",
+    "options": {}
+   },
+   "webhookId": "11-contact-list-cleaner"
+  },
+  {
+   "id": "5b0c9c00-230f-576c-afc8-9dac3ffe5eb6",
+   "name": "Clean and merge",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// No AI here. Cleaning rules must be the same for every row\nconst csv = String($('A messy list arrives').first().json.body?.csv ?? '');\nfunction parse(text) {                                  // handles commas and quotes inside cells\n  const out = [[]]; let cell = '', q = false;\n  for (let i = 0; i < text.length; i++) { const c = text[i];\n    if (q) { if (c === '\"' && text[i + 1] === '\"') { cell += '\"'; i++; } else if (c === '\"') q = false; else cell += c; }\n    else if (c === '\"') q = true; else if (c === ',') { out.at(-1).push(cell); cell = ''; }\n    else if (c === '\\n') { out.at(-1).push(cell); cell = ''; out.push([]); } else if (c !== '\\r') cell += c; }\n  out.at(-1).push(cell); return out.filter(r => r.some(c => c.trim()));\n}\nconst [head = [], ...body] = parse(csv);\nconst col = re => head.findIndex(h => re.test(h.trim()));\nconst at = { name: col(/name/i), phone: col(/phone|mobile|whatsapp|tel/i), email: col(/mail/i) };\nconst phone = v => { let d = String(v ?? '').replace(/\\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('2340')) d = '234' + d.slice(4); if (d.length === 11 && d[0] === '0') d = '234' + d.slice(1); if (d.length === 10 && /^[789]/.test(d)) d = '234' + d; return /^234[789][01]\\d{8}$/.test(d) ? '+' + d : ''; };\nconst title = v => String(v ?? '').replace(/\\s+/g, ' ').trim().toLowerCase().replace(/(^|[\\s'-])([a-z])/g, (m, a, b) => a + b.toUpperCase());\nconst rows = body.map(r => { const g = k => at[k] < 0 ? '' : (r[at[k]] ?? '').trim(); const e = g('email').toLowerCase().replace(/\\s/g, '');\n  return { name: title(g('name')), phone: phone(g('phone')), email: /^[^@]+@[^@]+\\.[a-z]{2,}$/.test(e) ? e : '', rawPhone: g('phone'), rawEmail: g('email') }; });\nconst people = [];\nfor (const r of rows) {                                 // same phone or same email means same person\n  const hits = people.filter(p => (r.phone && p.phone === r.phone) || (r.email && p.email === r.email));\n  if (!hits.length) { people.push({ ...r, copies: 1 }); continue; }\n  const p = hits[0]; for (const h of hits.slice(1)) { p.copies += h.copies; for (const k of ['name', 'phone', 'email']) p[k] ||= h[k]; people.splice(people.indexOf(h), 1); }\n  p.copies++; if (r.name.length > p.name.length) p.name = r.name; p.phone ||= r.phone; p.email ||= r.email;\n}\nreturn people.map(p => { const why = []; if (!p.phone && p.rawPhone) why.push(`Bad phone: ${p.rawPhone}`); if (!p.email && p.rawEmail) why.push(`Bad email: ${p.rawEmail}`); if (!p.phone && !p.email) why.push('No way to reach them');\n  return { json: { name: p.name, phone: p.phone, email: p.email, merged_from: p.copies, check: why.join('. ') } }; });\n"
+   }
+  },
+  {
+   "id": "1626b004-a9fb-58e0-868f-51c2bcc9ed76",
+   "name": "Save the clean list",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "clean_contacts"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "name": "={{ $json.name }}",
+      "phone": "={{ $json.phone }}",
+      "email": "={{ $json.email }}",
+      "check": "={{ $json.check }}",
+      "merged_from": "={{ $json.merged_from }}"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "name",
+       "displayName": "name",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "phone",
+       "displayName": "phone",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "email",
+       "displayName": "email",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "check",
+       "displayName": "check",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "merged_from",
+       "displayName": "merged_from",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   }
+  }
+ ],
+ "connections": {
+  "Press this once": {
+   "main": [
+    [
+     {
+      "node": "Make the table",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "A messy list arrives": {
+   "main": [
+    [
+     {
+      "node": "Clean and merge",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Clean and merge": {
+   "main": [
+    [
+     {
+      "node": "Save the clean list",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Africa/Lagos"
+ },
+ "active": false
+}

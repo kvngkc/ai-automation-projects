@@ -1,0 +1,22 @@
+OK  Ada | order | 1 x wine lace gown, 1 x navy lace gown | Surulere | Confirm the order and the price |  
+OK  Tunde Bakare | paid_claim | 1 x black sneakers |  | Check your bank, then reply | Check your bank before you release anything. Payment words found 
+OK  Mrs Bello | problem | 1 x hair bundle |  | Find out what went wrong, then reply |  
+OK  Ifeoma | question | 1 x Oud perfume 100ml |  | Answer their question |  
+OK  Chidi | order | 5 x malt | Alaba market | Confirm the order and the price |  
+OK  Aunty Kemi | chat |  |  |  |  
+OK  +234 800 000 0002 | question |  |  | Answer their question |  
+OK  Yusuf | order | 5 x brown ash senator material |  | Confirm the order and the price |  
+OK  Blessing O. | problem | 1 x bag |  | Find out what went wrong, then reply |  
+MISS Femi | order | 1 x rice cooker |  | Confirm the order and the price |  << want question {'cooker': 1} 
+OK  Zainab | paid_claim | 2 x abayas | Gbagada, phase 2 | Check your bank, then reply | Check your bank before you release anything 
+OK  Digital Boost NG | chat |  |  |  |  
+OK  Emeka | order | 1 x grey trouser waist 34, 2 x white singlets | Ikeja, Allen Avenue | Confirm the order and the price |  
+MISS Halima | order | 1 x gold earrings |  | Confirm the order and the price |  << want chat {} 
+OK  Kunle | order | 4 x phone cases |  | Confirm the order and the price |  
+OK  Sister Joy | problem | 1 x slippers |  | Find out what went wrong, then reply |  
+OK  Obinna | question | 20 x face cap |  | Answer their question |  
+OK  Rukayat | paid_claim | 6 x ankara |  | Check your bank, then reply | Check your bank before you release anything 
+OK  Dayo | problem | 1 x wrist watch |  | Find out what went wrong, then reply |  
+OK  Mama Tobi | order | 2 x pure water, 1 x egg | Mushin, near the bus stop | Confirm the order and the price |  
+kind,items,place [18, 19, 20] of 20 messages 40 secs 308
+[]

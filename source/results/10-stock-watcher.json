@@ -1,0 +1,160 @@
+{
+ "passed": 9,
+ "total": 9,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "MUG",
+   "given": "MUG",
+   "checks": {
+    "order now, 47": true
+   },
+   "passed": true,
+   "answer": {
+    "sku": "MUG",
+    "name": "White mug",
+    "action": "order now",
+    "why": "3 days left, and delivery takes 5",
+    "stock": 10,
+    "sold": 42,
+    "days_left": 3,
+    "order_qty": 47
+   }
+  },
+  {
+   "case": "PEN",
+   "given": "PEN",
+   "checks": {
+    "fine, 0": true
+   },
+   "passed": true,
+   "answer": {
+    "sku": "PEN",
+    "name": "Metal pen",
+    "action": "fine",
+    "why": "",
+    "stock": 100,
+    "sold": 28,
+    "days_left": 50,
+    "order_qty": 0
+   }
+  },
+  {
+   "case": "CAP",
+   "given": "CAP",
+   "checks": {
+    "order now, 21": true
+   },
+   "passed": true,
+   "answer": {
+    "sku": "CAP",
+    "name": "Face cap",
+    "action": "order now",
+    "why": "Finished",
+    "stock": 0,
+    "sold": 14,
+    "days_left": 0,
+    "order_qty": 21
+   }
+  },
+  {
+   "case": "BAG",
+   "given": "BAG",
+   "checks": {
+    "fine, 0": true
+   },
+   "passed": true,
+   "answer": {
+    "sku": "BAG",
+    "name": "Tote bag",
+    "action": "fine",
+    "why": "",
+    "stock": 40,
+    "sold": 14,
+    "days_left": 40,
+    "order_qty": 0
+   }
+  },
+  {
+   "case": "TEE",
+   "given": "TEE",
+   "checks": {
+    "order this week, 38": true
+   },
+   "passed": true,
+   "answer": {
+    "sku": "TEE",
+    "name": "T-shirt",
+    "action": "order this week",
+    "why": "8 days left, and delivery takes 5",
+    "stock": 30,
+    "sold": 50,
+    "days_left": 8,
+    "order_qty": 38
+   }
+  },
+  {
+   "case": "OLD",
+   "given": "OLD",
+   "checks": {
+    "not selling, 0": true
+   },
+   "passed": true,
+   "answer": {
+    "sku": "OLD",
+    "name": "Old calendar",
+    "action": "not selling",
+    "why": "None sold in 14 days",
+    "stock": 12,
+    "sold": 0,
+    "days_left": -1,
+    "order_qty": 0
+   }
+  },
+  {
+   "case": "BAD",
+   "given": "BAD",
+   "checks": {
+    "count it, 0": true
+   },
+   "passed": true,
+   "answer": {
+    "sku": "BAD",
+    "name": "Notebook",
+    "action": "count it",
+    "why": "The stock number cannot be right",
+    "stock": -4,
+    "sold": 3,
+    "days_left": -1,
+    "order_qty": 0
+   }
+  },
+  {
+   "case": "ZZZ",
+   "given": "ZZZ",
+   "checks": {
+    "check the name, 0": true
+   },
+   "passed": true,
+   "answer": {
+    "sku": "ZZZ",
+    "name": "",
+    "action": "check the name",
+    "why": "Sold, but not on the product list",
+    "stock": 0,
+    "sold": 2,
+    "days_left": -1,
+    "order_qty": 0
+   }
+  },
+  {
+   "case": "same again",
+   "given": "the same numbers sent twice",
+   "checks": {
+    "same answer": true
+   },
+   "passed": true,
+   "answer": {}
+  }
+ ]
+}

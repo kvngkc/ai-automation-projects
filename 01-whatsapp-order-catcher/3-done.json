@@ -1,0 +1,287 @@
+{
+ "name": "3. I dealt with a customer",
+ "nodes": [
+  {
+   "id": "7fc51c41-1911-5fe0-8c09-d7982e5157a4",
+   "name": "I dealt with a customer",
+   "type": "n8n-nodes-base.formTrigger",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "formTitle": "I dealt with a customer",
+    "formDescription": "Type the name as it shows in the report.",
+    "formFields": {
+     "values": [
+      {
+       "fieldLabel": "Customer",
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "What happened",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "I replied, still talking"
+         },
+         {
+          "option": "Finished, close it"
+         }
+        ]
+       },
+       "requiredField": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "webhookId": "order-done"
+  },
+  {
+   "id": "37de1a4d-8783-5196-aede-1aaebbae6c30",
+   "name": "Take them off the report",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "wa_orders"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "chat",
+       "condition": "eq",
+       "keyValue": "={{ $json.Customer }}"
+      },
+      {
+       "keyName": "open",
+       "condition": "isTrue"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "status": "replied"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "status",
+       "displayName": "status",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "id": "a21c4482-0b81-572f-ba0a-deca0426e709",
+   "name": "Is it finished?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "1",
+       "leftValue": "={{ $('I dealt with a customer').first().json['What happened'] }}",
+       "rightValue": "Finished",
+       "operator": {
+        "type": "string",
+        "operation": "startsWith"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "4e466001-0748-51e7-ac4d-dcfc94ef80f5",
+   "name": "Close the order",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "wa_orders"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "chat",
+       "condition": "eq",
+       "keyValue": "={{ $('I dealt with a customer').first().json.Customer }}"
+      },
+      {
+       "keyName": "open",
+       "condition": "isTrue"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "open": false
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "open",
+       "displayName": "open",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "boolean",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "id": "e8674695-2c57-5c16-a9a4-96c7c0e851b2",
+   "name": "Close its messages",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    880,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "wa_messages"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "chat",
+       "condition": "eq",
+       "keyValue": "={{ $('I dealt with a customer').first().json.Customer }}"
+      },
+      {
+       "keyName": "open",
+       "condition": "isTrue"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "open": false
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "open",
+       "displayName": "open",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "boolean",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "alwaysOutputData": true
+  }
+ ],
+ "connections": {
+  "I dealt with a customer": {
+   "main": [
+    [
+     {
+      "node": "Take them off the report",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Take them off the report": {
+   "main": [
+    [
+     {
+      "node": "Is it finished?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is it finished?": {
+   "main": [
+    [
+     {
+      "node": "Close the order",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Close the order": {
+   "main": [
+    [
+     {
+      "node": "Close its messages",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Africa/Lagos"
+ },
+ "active": false
+}

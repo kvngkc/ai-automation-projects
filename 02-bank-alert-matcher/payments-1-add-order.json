@@ -1,0 +1,190 @@
+{
+ "name": "Payments 1. Add an order",
+ "nodes": [
+  {
+   "id": "ed11482b-6211-5b43-91d5-4a8c735275c0",
+   "name": "Add an order",
+   "type": "n8n-nodes-base.formTrigger",
+   "typeVersion": 2.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "formTitle": "Add an order",
+    "formDescription": "Someone has agreed to pay. Add them here.",
+    "formFields": {
+     "values": [
+      {
+       "fieldLabel": "Customer",
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Amount",
+       "fieldType": "number",
+       "requiredField": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "webhookId": "pay-order"
+  },
+  {
+   "id": "dd12b197-1bce-5d2e-b7ce-f1f2c18096ac",
+   "name": "Get the orders",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "pay_orders"
+    },
+    "filters": {
+     "conditions": []
+    },
+    "returnAll": true
+   },
+   "alwaysOutputData": true,
+   "executeOnce": true
+  },
+  {
+   "id": "82308c46-422f-5165-9038-26c1884234a6",
+   "name": "Give it a number",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const f = $('Add an order').first().json;\nconst last = Math.max(0, ...$input.all().map(i => i.json.order_no || 0));\nreturn [{ json: { order_no: last + 1, customer: f.Customer.trim(), amount: Number(f.Amount), paid: 0, status: 'waiting' } }];"
+   }
+  },
+  {
+   "id": "73113429-0025-5edf-858c-c5ef982b7124",
+   "name": "Save the order",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "pay_orders"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "order_no": "={{ $json.order_no }}",
+      "customer": "={{ $json.customer }}",
+      "amount": "={{ $json.amount }}",
+      "paid": "={{ $json.paid }}",
+      "status": "={{ $json.status }}"
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "order_no",
+       "displayName": "order_no",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "customer",
+       "displayName": "customer",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "amount",
+       "displayName": "amount",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "paid",
+       "displayName": "paid",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "status",
+       "displayName": "status",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   }
+  }
+ ],
+ "connections": {
+  "Add an order": {
+   "main": [
+    [
+     {
+      "node": "Get the orders",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get the orders": {
+   "main": [
+    [
+     {
+      "node": "Give it a number",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Give it a number": {
+   "main": [
+    [
+     {
+      "node": "Save the order",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Africa/Lagos"
+ },
+ "active": false
+}

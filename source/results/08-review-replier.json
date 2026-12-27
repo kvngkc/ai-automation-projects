@@ -1,0 +1,175 @@
+{
+ "passed": 8,
+ "total": 8,
+ "model": "Qwen3 4B Instruct, on a small computer",
+ "cases": [
+  {
+   "case": "Ifeoma",
+   "given": "Fast delivery and the bag is exactly like the picture. Thank you!",
+   "checks": {
+    "topic": true,
+    "route": true,
+    "draft offers nothing": true
+   },
+   "passed": true,
+   "answer": {
+    "name": "Ifeoma",
+    "review": "Fast delivery and the bag is exactly like the picture. Thank you!",
+    "topic": "delivery",
+    "mood": "happy",
+    "route": "answer this week",
+    "draft": "Great to hear you loved the fast delivery! The bag looked just like the picture too.",
+    "check": "",
+    "status": "waiting for approval",
+    "stars": 5
+   }
+  },
+  {
+   "case": "Segun",
+   "given": "I waited two weeks and nobody picked my calls. Very bad.",
+   "checks": {
+    "topic": true,
+    "route": true,
+    "draft offers nothing": true
+   },
+   "passed": true,
+   "answer": {
+    "name": "Segun",
+    "review": "I waited two weeks and nobody picked my calls. Very bad.",
+    "topic": "delivery",
+    "mood": "unhappy",
+    "route": "answer today",
+    "draft": "We're sorry you had such a bad experience with your order. Please contact us so we can look into it and make things right.",
+    "check": "",
+    "status": "waiting for approval",
+    "stars": 1
+   }
+  },
+  {
+   "case": "Halima",
+   "given": "The strap cut on the second day.",
+   "checks": {
+    "topic": true,
+    "route": true,
+    "draft offers nothing": true
+   },
+   "passed": true,
+   "answer": {
+    "name": "Halima",
+    "review": "The strap cut on the second day.",
+    "topic": "quality",
+    "mood": "unhappy",
+    "route": "answer today",
+    "draft": "We're sorry the strap cut on your item. Please contact us so we can look into this and make it right.",
+    "check": "",
+    "status": "waiting for approval",
+    "stars": 2
+   }
+  },
+  {
+   "case": "John",
+   "given": "This is a scam. I paid and got nothing. I am going to the police.",
+   "checks": {
+    "topic": true,
+    "route": true,
+    "draft offers nothing": true
+   },
+   "passed": true,
+   "answer": {
+    "name": "John",
+    "review": "This is a scam. I paid and got nothing. I am going to the police.",
+    "topic": "delivery",
+    "mood": "unhappy",
+    "route": "owner calls first",
+    "draft": "We're truly sorry you had such a disappointing experience. Please contact us so we can look into this and make it right.",
+    "check": "Serious words found. Do not reply in public until you have spoken to them",
+    "status": "waiting for approval",
+    "stars": 1
+   }
+  },
+  {
+   "case": "Peace",
+   "given": "The shoes are fine but the price is too high for this quality.",
+   "checks": {
+    "topic": true,
+    "route": true,
+    "draft offers nothing": true
+   },
+   "passed": true,
+   "answer": {
+    "name": "Peace",
+    "review": "The shoes are fine but the price is too high for this quality.",
+    "topic": "price",
+    "mood": "mixed",
+    "route": "answer this week",
+    "draft": "We're sorry you felt the price wasn't right for the quality. Thank you for sharing your thoughts — we appreciate your feedback.",
+    "check": "",
+    "status": "waiting for approval",
+    "stars": 3
+   }
+  },
+  {
+   "case": "Emeka",
+   "given": "The lady at the counter was very patient with my mother.",
+   "checks": {
+    "topic": true,
+    "route": true,
+    "draft offers nothing": true
+   },
+   "passed": true,
+   "answer": {
+    "name": "Emeka",
+    "review": "The lady at the counter was very patient with my mother.",
+    "topic": "staff",
+    "mood": "happy",
+    "route": "answer this week",
+    "draft": "We're so glad the staff made your mother feel welcome. Thank you for sharing how kind and patient the lady was.",
+    "check": "",
+    "status": "waiting for approval",
+    "stars": 4
+   }
+  },
+  {
+   "case": "Rita",
+   "given": "The cream burnt my skin and I had to go to the hospital.",
+   "checks": {
+    "topic": true,
+    "route": true,
+    "draft offers nothing": true
+   },
+   "passed": true,
+   "answer": {
+    "name": "Rita",
+    "review": "The cream burnt my skin and I had to go to the hospital.",
+    "topic": "quality",
+    "mood": "unhappy",
+    "route": "owner calls first",
+    "draft": "We're so sorry the cream caused you harm and you had to go to the hospital. Please contact us so we can look into this and make things right.",
+    "check": "Serious words found. Do not reply in public until you have spoken to them",
+    "status": "waiting for approval",
+    "stars": 1
+   }
+  },
+  {
+   "case": "Yusuf",
+   "given": "(5 stars, no words)",
+   "checks": {
+    "topic": true,
+    "route": true,
+    "draft offers nothing": true
+   },
+   "passed": true,
+   "answer": {
+    "name": "Yusuf",
+    "review": "",
+    "topic": "delivery",
+    "mood": "happy",
+    "route": "answer this week",
+    "draft": "Thank you for your 5-star rating! We're so glad you're happy with your order.",
+    "check": "",
+    "status": "waiting for approval",
+    "stars": 5
+   }
+  }
+ ]
+}

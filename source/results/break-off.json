@@ -1,0 +1,34 @@
+[
+ {
+  "test": "03: the AI is switched off, nothing is lost or made up",
+  "passed": true
+ },
+ {
+  "test": "04: the AI is switched off, nothing is lost or made up",
+  "passed": true
+ },
+ {
+  "test": "05: the AI is switched off, nothing is lost or made up",
+  "passed": true
+ },
+ {
+  "test": "06: the AI is switched off, nothing is lost or made up",
+  "passed": true
+ },
+ {
+  "test": "07: the AI is switched off, nothing is lost or made up",
+  "passed": true
+ },
+ {
+  "test": "08: the AI is switched off, nothing is lost or made up",
+  "passed": true
+ },
+ {
+  "test": "09: the AI is switched off, nothing is lost or made up",
+  "passed": true
+ },
+ {
+  "test": "12: the AI is switched off, nothing is lost or made up",
+  "passed": true
+ }
+]
